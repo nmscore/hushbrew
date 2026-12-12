@@ -31,7 +31,13 @@
     {% for coffee in coffee %}
         <div class="col-md-4 mb-4">
         <div class="card mb-4 shadow-sm h-100" style="width: 18rem;">
+            {% if coffee.image %}
             <img src="{{ coffee.image.url }}" class="card-img-top" alt="{{ coffee.name }}">
+            {% else %}
+            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 180px;" aria-label="{{ coffee.name }}">
+                <span class="text-muted">No image</span>
+            </div>
+            {% endif %}
             <div class="card-body">
                 <h5 class="card-title">{{ coffee.name }}</h5>
                 <p class="card-text"></p>${{ coffee.price }}</p>
