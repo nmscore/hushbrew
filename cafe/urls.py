@@ -19,9 +19,10 @@ from django.urls import path, include
 from django.contrib.auth import views as auth_views
 from django.conf import settings
 from django.conf.urls.static import static
+from .admin import hushbrew_admin_site
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('admin/', hushbrew_admin_site.urls),
     path('', include('coffee.urls'))
 ]
 

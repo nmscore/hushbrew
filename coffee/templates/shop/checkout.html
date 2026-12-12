@@ -26,7 +26,26 @@
     </table>
     <form method="post" action="{% url 'confirm_order' %}">
         {% csrf_token %}
-        <button type="submit" class="btn btn-success">Confirm Order</button>
+        <fieldset class="form-group">
+            <legend>Payment Method</legend>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment_method" id="payment-cash" value="cash" checked>
+                <label class="form-check-label" for="payment-cash">Cash</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment_method" id="payment-card" value="card">
+                <label class="form-check-label" for="payment-card">Card</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="payment_method" id="payment-upi" value="upi">
+                <label class="form-check-label" for="payment-upi">UPI</label>
+            </div>
+        </fieldset>
+        <div class="form-group">
+            <label for="customer-note">Order note <span class="text-muted">(optional)</span></label>
+            <textarea class="form-control" id="customer-note" name="customer_note" rows="3" placeholder="Less sugar, extra hot, etc."></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Confirm &amp; Pay</button>
     </form>
 </div>
 {% endblock %}

@@ -78,7 +78,9 @@
         
 
        <div class="order-meta">
-          <p style="margin-bottom: 100px;">{{ order.created_at|date:"F j, Y, g:i a"}}</p>
+          <p style="margin-bottom: 12px;">{{ order.created_at|date:"F j, Y, g:i a"}}</p>
+          <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+          <p><strong>Payment:</strong> {{ order.get_payment_status_display }}</p>
           <p><strong>Total:</strong> ${{ order.total_price|floatformat:2 }}</p>
        </div>
 

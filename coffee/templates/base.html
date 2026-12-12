@@ -75,6 +75,9 @@
              <a class="dropdown-item" href="#">View Profile</a>
              <a class="dropdown-item" href="{% url 'change_password' %}">Change Password</a>
              <a class="dropdown-item" href="{% url 'order_history' %}">Order History</a>
+             {% if user.is_staff %}
+               <a class="dropdown-item" href="{% url 'admin:index' %}">Admin Interface</a>
+             {% endif %}
            <div class="dropdown-divider"></div>
           <a class="dropdown-item" href="{% url 'logout' %}">🤷 Logout</a>
         </div>

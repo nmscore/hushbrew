@@ -154,12 +154,18 @@ def confirm_order(request):
         return redirect('cart')
 
     total_price = sum(item.subtotal() for item in cart_items)
+    payment_method = request.POST.get('payment_method', 'cash')
+    customer_note = request.POST.get('customer_note', '').strip()
+    if payment_method not in ('cash', 'card', 'upi'):
+        payment_method = 'cash'
 
     # ✅ Create the order with required fields
     order = Order.objects.create(
         user=request.user,
         total_price=total_price,
-        # email is optional here if removed from model
+        payment_method=payment_method,
+        payment_status='paid',
+        customer_note=customer_note,
     )
 
     # ✅ Add items to the order
