@@ -5,3 +5,4 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements-render.txt
 python manage.py collectstatic --no-input
 python manage.py migrate
+python manage.py seed_coffees
