@@ -2,6 +2,9 @@
 
 HushBrew is a Django-based coffee ordering application with customer shopping and a professional operations dashboard for administrators.
 
+Website is deployed at:
+https://hushbrew.onrender.com/
+
 ## Features
 
 ### Customer website
