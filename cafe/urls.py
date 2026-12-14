@@ -19,6 +19,8 @@ from django.urls import path, include
 from django.contrib.auth import views as auth_views
 from django.conf import settings
 from django.conf.urls.static import static
+from django.views.static import serve
+from django.urls import re_path
 from .admin import hushbrew_admin_site
 
 urlpatterns = [
@@ -26,6 +28,10 @@ urlpatterns = [
     path('', include('coffee.urls'))
 ]
 
-# Serve media files in development
+# Serve deployed and local media files.
+urlpatterns += [
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+]
+
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
