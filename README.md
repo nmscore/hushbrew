@@ -27,6 +27,9 @@ https://hushbrew.onrender.com/admin/
 - Coffee, customer, cart, user, and group management
 - Bulk order actions for preparing, ready, completed, and paid states
 - Branded, responsive Django administration interface
+- Admin Login Credentials:
+  username: admin
+  p/w: Admin123!
 
 ## Tech Stack
 
